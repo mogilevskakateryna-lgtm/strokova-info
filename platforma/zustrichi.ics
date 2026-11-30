@@ -10,7 +10,7 @@ DTSTAMP:20261130T190000Z
 DTSTART:20261215T170000Z
 DTEND:20261215T180000Z
 SUMMARY:Онлайн-зустріч 1 · Моє здорове тіло
-DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Посилання на зустріч — у вашому Telegram-чаті.
+DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Зустріч проходитиме в Telegram-каналі.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -23,7 +23,7 @@ DTSTAMP:20261130T190000Z
 DTSTART:20261229T170000Z
 DTEND:20261229T180000Z
 SUMMARY:Онлайн-зустріч 2 · Моє здорове тіло
-DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Посилання на зустріч — у вашому Telegram-чаті.
+DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Зустріч проходитиме в Telegram-каналі.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -36,7 +36,7 @@ DTSTAMP:20261130T190000Z
 DTSTART:20270112T170000Z
 DTEND:20270112T180000Z
 SUMMARY:Онлайн-зустріч 3 · Моє здорове тіло
-DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Посилання на зустріч — у вашому Telegram-чаті.
+DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Зустріч проходитиме в Telegram-каналі.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -49,7 +49,7 @@ DTSTAMP:20261130T190000Z
 DTSTART:20270126T170000Z
 DTEND:20270126T180000Z
 SUMMARY:Онлайн-зустріч 4 · Моє здорове тіло
-DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Посилання на зустріч — у вашому Telegram-чаті.
+DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Зустріч проходитиме в Telegram-каналі.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
@@ -62,7 +62,7 @@ DTSTAMP:20261130T190000Z
 DTSTART:20270209T170000Z
 DTEND:20270209T180000Z
 SUMMARY:Онлайн-зустріч 5 · Моє здорове тіло
-DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Посилання на зустріч — у вашому Telegram-чаті.
+DESCRIPTION:Онлайн-зустріч програми «Моє здорове тіло». Зустріч проходитиме в Telegram-каналі.
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
