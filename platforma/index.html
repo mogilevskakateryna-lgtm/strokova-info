@@ -62,6 +62,18 @@ background:transparent;border:0;border-radius:10px;padding:10px;color:var(--ink)
 .mats li span{color:var(--muted);font-size:13px}
 .mats ul{padding-left:18px;margin:0}
 .mlink{color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.meet{margin-top:48px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.meet-head{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-start}
+.meet h2{font-size:clamp(22px,2.6vw,30px)}.meet-head p{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.cal{background:var(--deep);color:#f4efe6;text-decoration:none;display:inline-flex;align-items:center}
+.mlist{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.mlist li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.mlist .d{font-family:Montserrat;font-weight:700;font-size:28px;line-height:1;color:var(--ink)}
+.mlist .w{color:var(--muted);font-size:14px;margin-top:6px}.mlist .t{font-weight:600;margin-top:2px}
+.mlist .n{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:6px}
+.mlist a{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);font-weight:600}
+.mlist li.past{opacity:.55}
+.mnote{color:var(--muted);font-size:13px;margin:14px 0 0}
 .mods{margin-top:56px}
 .mods>h2{font-size:clamp(22px,2.6vw,30px)}
 .mods>p{color:var(--muted);margin:8px 0 22px}
@@ -116,6 +128,15 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
         <ul id="mats"></ul>
       </div>
     </aside>
+  </section>
+
+  <section class="meet" id="zustrichi">
+    <div class="meet-head">
+      <div><h2>Онлайн-зустрічі</h2><p>Кожна зустріч — о 19:00 за київським часом. Посилання на зустріч надсилаємо у ваш Telegram-чат.</p></div>
+      <a class="btn cal" href="zustrichi.ics" download="moye-zdorove-tilo-zustrichi.ics">Додати всі зустрічі в календар</a>
+    </div>
+    <ol class="mlist" id="mlist"></ol>
+    <p class="mnote">Кнопка завантажує файл календаря: на телефоні й комп’ютері він відкриється в Apple, Outlook чи іншому календарі. Для Google Календаря — посилання біля кожної дати.</p>
   </section>
 
   <section class="mods">
@@ -185,6 +206,18 @@ function render(){
 }
 function go(i){cur=i;try{history.replaceState(null,'','#urok-1-'+(i+1))}catch(e){location.hash='urok-1-'+(i+1)}render();window.scrollTo({top:0,behavior:'smooth'})}
 
+const MEET=['2026-12-15','2026-12-29','2027-01-12','2027-01-26','2027-02-09'];
+const UA_M=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const UA_W=['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'];
+{const now=Date.now();
+document.getElementById('mlist').innerHTML=MEET.map((ds,i)=>{
+  const [y,m,d]=ds.split('-').map(Number);
+  const start=Date.UTC(y,m-1,d,17,0), end=Date.UTC(y,m-1,d,18,0); // 19:00–20:00 за Києвом (UTC+2 взимку)
+  const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Онлайн-зустріч '+(i+1)+' · Моє здорове тіло')+'&dates='+f(start)+'/'+f(end)+'&ctz=Europe/Kyiv&details='+encodeURIComponent('Посилання на зустріч — у вашому Telegram-чаті.');
+  const wd=UA_W[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+  return '<li class="'+(end<now?'past':'')+'"><div class="n">Зустріч '+(i+1)+'</div><div class="d">'+d+' '+UA_M[m-1]+'</div><div class="w">'+wd+', '+y+'</div><div class="t">19:00 за Києвом</div><a href="'+g+'" target="_blank" rel="noopener">+ Google Календар</a></li>';
+}).join('');}
 document.getElementById('mats').innerHTML=MATS.map(m=>m.href
   ?'<li><a class="mlink" href="'+esc(m.href)+'" target="_blank" rel="noopener">'+esc(m.t)+'</a> <span>· '+esc(m.k)+'</span></li>'
   :'<li>'+esc(m.t)+' <span>· '+esc(m.k)+', '+esc(m.note||'додамо найближчим часом')+'</span></li>').join('');
