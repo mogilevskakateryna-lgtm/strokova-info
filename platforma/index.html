@@ -28,9 +28,6 @@ button{font:inherit;cursor:pointer}
 .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand b{font-family:Montserrat;font-weight:700;letter-spacing:.06em;font-size:20px}
 .brand span{opacity:.85;font-size:15px}
-.prog{display:flex;align-items:center;gap:12px;font-size:14px;min-width:220px}
-.bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;min-width:120px}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 64px}
 .crumb{font-size:14px;color:var(--muted);margin-bottom:8px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
@@ -45,9 +42,6 @@ background:radial-gradient(120% 90% at 20% 10%,#3f6142 0%,#22362a 55%,#141d16 10
 .num{display:inline-block;font-family:Montserrat;font-weight:600;color:var(--acc);font-size:15px;margin-bottom:6px}
 .about{max-width:68ch;color:var(--ink);margin:14px 0 0}
 .btn{border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:600}
-.done{background:var(--soft);color:var(--deep);border:1.5px solid var(--deep)}
-:root[data-theme=dark] .done,.done{color:light-dark(#2f4a32,#cfe3c8);border-color:light-dark(#2f4a32,#5d8a5f)}
-.done.on{background:var(--deep);color:#f4efe6;border-color:var(--deep)}
 .nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .ghost:disabled{opacity:.4;cursor:default}
@@ -67,6 +61,7 @@ background:transparent;border:0;border-radius:10px;padding:10px;color:var(--ink)
 .mats li{font-size:14px;margin:6px 0;color:var(--ink)}
 .mats li span{color:var(--muted);font-size:13px}
 .mats ul{padding-left:18px;margin:0}
+.mlink{color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .mods{margin-top:56px}
 .mods>h2{font-size:clamp(22px,2.6vw,30px)}
 .mods>p{color:var(--muted);margin:8px 0 22px}
@@ -87,13 +82,11 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 .card.open .inner{filter:none;pointer-events:auto}
 .foot{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <div class="brand"><b>AUREA</b><span>Моє здорове тіло · навчальна платформа</span></div>
-  <div class="prog"><span id="pt">0 з 4 уроків</span><div class="bar"><i id="pb"></i></div></div>
 </div></header>
 
 <main>
@@ -103,7 +96,6 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
       <div class="player" id="player"></div>
       <div class="lesson-head">
         <div><span class="num" id="lnum"></span><h1 id="ltitle"></h1></div>
-        <button class="btn done" id="done" type="button">Позначити як переглянутий</button>
       </div>
       <p class="about" id="labout"></p>
       <div class="nav">
@@ -141,11 +133,11 @@ const LESSONS=[
  {n:'1.4',t:'Рух як основа здоров’я: із чого почати',d:'Кроки, силові та кардіо, поступове збільшення навантаження, рух із низького старту.',yt:'5w1a2sFBTAE'}
 ];
 const MATS=[
- ['Моє здоров’я: від симптомів до обстежень','посібник'],
- ['Я повертаюся до себе','посібник'],
- ['Коли потрібно звернутися по допомогу','пам’ятка'],
- ['Моя точка А','робочий бланк'],
- ['План повернення на 3 дні','робочий бланк']
+ {t:'Моє здоров’я: від симптомів до обстежень',k:'посібник'},
+ {t:'Я повертаюся до себе',k:'посібник, PDF',href:'materialy/ya-povertayusya-do-sebe.pdf'},
+ {t:'Коли потрібно звернутися по допомогу',k:'пам’ятка'},
+ {t:'Моя точка А',k:'робочий бланк',note:'бланк надіслано у ваш індивідуальний чат'},
+ {t:'План повернення на 3 дні',k:'робочий бланк'}
 ];
 const MODS=[
  {m:'Модуль 1',w:'Тиждень 1',t:'Точка А',l:LESSONS.map(x=>x.t),open:true},
@@ -160,9 +152,6 @@ const MODS=[
  {m:'Завершення',w:'Фінал програми',o:'Відкриється у фіналі програми',t:'Точка Б',l:['Мій результат і наступні кроки','Мій паспорт здоров’я: від точки А до точки Б']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='mzt-done-v1';
-let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 let cur=0;
 const hashIdx=()=>{const m=location.hash.match(/^#urok-1-(\d)$/);return m?Math.min(LESSONS.length-1,Math.max(0,+m[1]-1)):0};
 const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
@@ -182,21 +171,17 @@ function render(){
   document.getElementById('lnum').textContent='Урок '+L.n;
   document.getElementById('ltitle').textContent=L.t;
   document.getElementById('labout').textContent=L.d;
-  const d=document.getElementById('done');
-  d.classList.toggle('on',!!done[L.n]);
-  d.textContent=done[L.n]?'✓ Переглянуто':'Позначити як переглянутий';
   document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').disabled=cur===LESSONS.length-1;
   document.getElementById('ls').innerHTML=LESSONS.map((x,i)=>
-    '<li class="'+(done[x.n]?'ok':'')+'"><button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"'+(i===cur?' aria-current="true"':'')+'>'+
-    '<span class="dot">'+(done[x.n]?'✓':esc(x.n))+'</span><span>'+esc(x.t)+'<small>Урок '+esc(x.n)+'</small></span></button></li>').join('');
-  const c=LESSONS.filter(x=>done[x.n]).length;
-  document.getElementById('pt').textContent=c+' з '+LESSONS.length+' уроків';
-  document.getElementById('pb').style.width=(c/LESSONS.length*100)+'%';
+    '<li><button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"'+(i===cur?' aria-current="true"':'')+'>'+
+    '<span class="dot">'+esc(x.n)+'</span><span>'+esc(x.t)+'<small>Урок '+esc(x.n)+'</small></span></button></li>').join('');
 }
 function go(i){cur=i;try{history.replaceState(null,'','#urok-1-'+(i+1))}catch(e){location.hash='urok-1-'+(i+1)}render();window.scrollTo({top:0,behavior:'smooth'})}
 
-document.getElementById('mats').innerHTML=MATS.map(m=>'<li>'+esc(m[0])+' <span>· '+esc(m[1])+', додамо найближчим часом</span></li>').join('');
+document.getElementById('mats').innerHTML=MATS.map(m=>m.href
+  ?'<li><a class="mlink" href="'+esc(m.href)+'" target="_blank" rel="noopener">'+esc(m.t)+'</a> <span>· '+esc(m.k)+'</span></li>'
+  :'<li>'+esc(m.t)+' <span>· '+esc(m.k)+', '+esc(m.note||'додамо найближчим часом')+'</span></li>').join('');
 document.getElementById('grid').innerHTML=MODS.map(M=>{
   const inner='<div class="inner"><div class="m">'+esc(M.m)+' · '+esc(M.w)+'</div><h3>'+esc(M.t)+'</h3><ul>'+M.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   if(M.open) return '<div class="card open">'+inner+'</div>';
@@ -207,7 +192,6 @@ document.getElementById('grid').innerHTML=MODS.map(M=>{
 document.getElementById('ls').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 document.getElementById('prev').addEventListener('click',()=>cur>0&&go(cur-1));
 document.getElementById('next').addEventListener('click',()=>cur<LESSONS.length-1&&go(cur+1));
-document.getElementById('done').addEventListener('click',()=>{const n=LESSONS[cur].n;if(done[n])delete done[n];else done[n]=1;save();render()});
 window.addEventListener('hashchange',()=>{cur=hashIdx();render()});
 cur=hashIdx();render();
 }
