@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Моє здорове тіло — навчальна платформа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тепла, спокійна, турботлива — кабінет учасниці програми
+   IDEA: особистий навчальний щоденник: відкритий тиждень і закриті сторінки наступних
+   PICTURE: великий плеєр уроку зверху; нижче — сторінки модулів 2–8 під матовим склом із замком
+   COLOUR and TYPE: глибокий оливковий, теплий льон, кораловий акцент; Montserrat + Inter
+   LAYOUT: шапка з прогресом; плеєр + список уроків; сітка модулів */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#141a14);--panel:light-dark(#fffdf8,#1d251d);--ink:light-dark(#1f2a1f,#ece7dc);
+--muted:light-dark(#5d6a5c,#a9b3a5);--line:light-dark(#e2dacb,#2e3a2e);--deep:light-dark(#2f4a32,#2f4a32);
+--deep-ink:#f4efe6;--acc:light-dark(#d4583c,#ef7a5c);--soft:light-dark(#e7eedf,#243024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--deep);color:var(--deep-ink);padding:18px max(5vw,16px)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand b{font-family:Montserrat;font-weight:700;letter-spacing:.06em;font-size:20px}
+.brand span{opacity:.85;font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;min-width:220px}
+.bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 64px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:8px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.player{background:#0f150f;border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative;box-shadow:0 18px 40px -24px rgba(20,40,20,.6)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e9e3d6;padding:24px;
+background:radial-gradient(120% 90% at 20% 10%,#3f6142 0%,#22362a 55%,#141d16 100%)}
+.ph svg{width:72px;height:72px;margin-bottom:12px;opacity:.9}
+.ph p{margin:0;font-size:15px;opacity:.85}
+.lesson-head{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between}
+.lesson-head h1{font-size:clamp(24px,3vw,34px);line-height:1.1}
+.num{display:inline-block;font-family:Montserrat;font-weight:600;color:var(--acc);font-size:15px;margin-bottom:6px}
+.about{max-width:68ch;color:var(--ink);margin:14px 0 0}
+.btn{border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:600}
+.done{background:var(--soft);color:var(--deep);border:1.5px solid var(--deep)}
+:root[data-theme=dark] .done,.done{color:light-dark(#2f4a32,#cfe3c8);border-color:light-dark(#2f4a32,#5d8a5f)}
+.done.on{background:var(--deep);color:#f4efe6;border-color:var(--deep)}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.ghost:disabled{opacity:.4;cursor:default}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.side h2{font-size:17px}
+.side .wk{font-size:14px;color:var(--muted);margin:4px 0 14px}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ls button{width:100%;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;
+background:transparent;border:0;border-radius:10px;padding:10px;color:var(--ink);min-height:44px}
+.ls button:hover{background:var(--soft)}
+.ls button.cur{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.ls .ok .dot{background:var(--deep);border-color:var(--deep);color:#f4efe6}
+.ls small{display:block;color:var(--muted);font-size:13px}
+.mats{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.mats h3{font-size:15px;margin-bottom:8px}
+.mats li{font-size:14px;margin:6px 0;color:var(--ink)}
+.mats li span{color:var(--muted);font-size:13px}
+.mats ul{padding-left:18px;margin:0}
+.mods{margin-top:56px}
+.mods>h2{font-size:clamp(22px,2.6vw,30px)}
+.mods>p{color:var(--muted);margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);min-height:230px}
+.card .inner{padding:18px;filter:blur(5px);user-select:none;pointer-events:none}
+.card .inner h3{font-size:17px;margin:4px 0 10px}
+.card .inner li{font-size:14px;margin:5px 0}
+.card .inner ul{padding-left:18px;margin:0}
+.card .inner .m{font-family:Montserrat;font-weight:600;color:var(--acc);font-size:14px}
+.lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:16px;
+background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
+.lock .ic{width:56px;height:56px;border-radius:50%;background:var(--deep);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.lock .ic svg{width:26px;height:26px}
+.lock b{font-family:Montserrat;font-size:16px}
+.lock span{font-size:14px;color:var(--muted)}
+.card.open{border:2px solid var(--deep)}
+.card.open .inner{filter:none;pointer-events:auto}
+.foot{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><b>AUREA</b><span>Моє здорове тіло · навчальна платформа</span></div>
+  <div class="prog"><span id="pt">0 з 4 уроків</span><div class="bar"><i id="pb"></i></div></div>
+</div></header>
+
+<main>
+  <div class="crumb" id="crumb">Модуль 1 · Тиждень 1 · Точка А</div>
+  <section class="stage">
+    <div>
+      <div class="player" id="player"></div>
+      <div class="lesson-head">
+        <div><span class="num" id="lnum"></span><h1 id="ltitle"></h1></div>
+        <button class="btn done" id="done" type="button">Позначити як переглянутий</button>
+      </div>
+      <p class="about" id="labout"></p>
+      <div class="nav">
+        <button class="btn ghost" id="prev" type="button">← Попередній урок</button>
+        <button class="btn ghost" id="next" type="button">Наступний урок →</button>
+      </div>
+    </div>
+    <aside class="side">
+      <h2>Модуль 1. Точка А</h2>
+      <div class="wk">Тиждень 1 · 4 уроки</div>
+      <ul class="ls" id="ls"></ul>
+      <div class="mats">
+        <h3>Матеріали модуля</h3>
+        <ul id="mats"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="mods">
+    <h2>Програма курсу</h2>
+    <p>Модулі відкриваються поступово — щотижня новий. Наступний з’явиться тут автоматично.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <p class="foot">Питання щодо доступу чи роботи платформи — пишіть у вашу групу підтримки в Telegram.</p>
+</main>
+
+<script>
+{
+/* ВІДЕО: вставте ID ролика з YouTube у поле yt (частина посилання після v= або після youtu.be/) */
+const LESSONS=[
+ {n:'1.1',t:'Мислення та психологія здорових змін',d:'Мотивація, формування звичок, мислення «все або нічого», перевірка рекомендацій і маркетингових обіцянок.',yt:''},
+ {n:'1.2',t:'Правила та межі відповідальності',d:'Роль нутриціолога й лікаря, самодіагностика, безпека, тривожні симптоми та правила програми.',yt:''},
+ {n:'1.3',t:'Симптом — не діагноз',d:'Скарги за системами, різні причини схожих симптомів, логіка наступних кроків.',yt:''},
+ {n:'1.4',t:'Рух як основа здоров’я: із чого почати',d:'Кроки, силові та кардіо, поступове збільшення навантаження, рух із низького старту.',yt:''}
+];
+const MATS=[
+ ['Моє здоров’я: від симптомів до обстежень','посібник'],
+ ['Я повертаюся до себе','посібник'],
+ ['Коли потрібно звернутися по допомогу','пам’ятка'],
+ ['Моя точка А','робочий бланк'],
+ ['План повернення на 3 дні','робочий бланк']
+];
+const MODS=[
+ {m:'Модуль 1',w:'Тиждень 1',t:'Точка А',l:LESSONS.map(x=>x.t),open:true},
+ {m:'Модуль 2',w:'Тиждень 2',t:'Харчування та звички',l:['Білок як несуча конструкція','Вуглеводи без демонізації','Жири, олії, омега-3 та омега-6','Як зібрати збалансовану тарілку','Сон, відновлення та щоденна енергія']},
+ {m:'Модуль 3',w:'Тиждень 3',t:'Травлення',l:['Як працює травлення: шлях їжі','Шлунок: кислотність, печія, гастрит і H. pylori']},
+ {m:'Модуль 4',w:'Тиждень 4',t:'Печінка, жовчний, підшлункова',l:['Жовчний міхур і травлення жирів','Печінка: обмін речовин, аналізи та знешкодження','Підшлункова залоза та травні ферменти']},
+ {m:'Модуль 5',w:'Тиждень 5',t:'Кишківник і мікробіом',l:['Мікробіом і клітковина','Кишківник і мозок: двосторонній зв’язок','Здуття, гази та закрепи: причини і дії']},
+ {m:'Модуль 6',w:'Тиждень 6',t:'Залізо, B12 та дефіцити',l:['Залізодефіцит і анемія: аналізи та причини','Вітамін B12, фолати та інші дефіцити','Залізо: харчування, засвоєння та безпечна корекція','Системне запалення та лабораторні показники']},
+ {m:'Модуль 7',w:'Тиждень 7',t:'Щитоподібна залоза',l:['Функція щитоподібної залози та обстеження','АІТ, гіпотиреоз і гіпертиреоз: що знати']},
+ {m:'Модуль 8',w:'Тиждень 8',t:'Метаболічне здоров’я',l:['Глюкоза, інсулін, інсулінорезистентність і діабет','Харчування й спосіб життя для метаболічного здоров’я']},
+ {m:'Бонус',w:'Додатково',o:'Відкриється разом із модулем 8',t:'Кортизол і надниркові залози',l:['Функції кортизолу, реальні розлади, міф «виснаження наднирників», стрес']},
+ {m:'Завершення',w:'Фінал програми',o:'Відкриється у фіналі програми',t:'Точка Б',l:['Мій результат і наступні кроки','Мій паспорт здоров’я: від точки А до точки Б']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mzt-done-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+let cur=0;
+const hashIdx=()=>{const m=location.hash.match(/^#urok-1-(\d)$/);return m?Math.min(LESSONS.length-1,Math.max(0,+m[1]-1)):0};
+const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+const playSvg='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#e9e3d6" stroke-width="2.5"/><path d="M26 20l18 12-18 12z" fill="#e9e3d6"/></svg>';
+
+function renderPlayer(){
+  const L=LESSONS[cur],p=document.getElementById('player');
+  if(/^[\w-]{11}$/.test(L.yt)){
+    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+L.yt+'?rel=0&modestbranding=1" title="'+esc(L.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  }else{
+    p.innerHTML='<div class="ph"><div>'+playSvg+'<p>Відео уроку з’явиться тут найближчим часом</p></div></div>';
+  }
+}
+function render(){
+  const L=LESSONS[cur];
+  renderPlayer();
+  document.getElementById('lnum').textContent='Урок '+L.n;
+  document.getElementById('ltitle').textContent=L.t;
+  document.getElementById('labout').textContent=L.d;
+  const d=document.getElementById('done');
+  d.classList.toggle('on',!!done[L.n]);
+  d.textContent=done[L.n]?'✓ Переглянуто':'Позначити як переглянутий';
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===LESSONS.length-1;
+  document.getElementById('ls').innerHTML=LESSONS.map((x,i)=>
+    '<li class="'+(done[x.n]?'ok':'')+'"><button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"'+(i===cur?' aria-current="true"':'')+'>'+
+    '<span class="dot">'+(done[x.n]?'✓':esc(x.n))+'</span><span>'+esc(x.t)+'<small>Урок '+esc(x.n)+'</small></span></button></li>').join('');
+  const c=LESSONS.filter(x=>done[x.n]).length;
+  document.getElementById('pt').textContent=c+' з '+LESSONS.length+' уроків';
+  document.getElementById('pb').style.width=(c/LESSONS.length*100)+'%';
+}
+function go(i){cur=i;try{history.replaceState(null,'','#urok-1-'+(i+1))}catch(e){location.hash='urok-1-'+(i+1)}render();window.scrollTo({top:0,behavior:'smooth'})}
+
+document.getElementById('mats').innerHTML=MATS.map(m=>'<li>'+esc(m[0])+' <span>· '+esc(m[1])+', додамо найближчим часом</span></li>').join('');
+document.getElementById('grid').innerHTML=MODS.map(M=>{
+  const inner='<div class="inner"><div class="m">'+esc(M.m)+' · '+esc(M.w)+'</div><h3>'+esc(M.t)+'</h3><ul>'+M.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  if(M.open) return '<div class="card open">'+inner+'</div>';
+  return '<div class="card" aria-label="'+esc(M.m+': '+M.t+' — ще закрито')+'">'+inner+
+   '<div class="lock"><div class="ic">'+lockSvg+'</div><b>'+esc(M.m)+'</b><span>'+esc(M.o||('Відкриється: '+M.w.toLowerCase()))+'</span></div></div>';
+}).join('');
+
+document.getElementById('ls').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
+document.getElementById('prev').addEventListener('click',()=>cur>0&&go(cur-1));
+document.getElementById('next').addEventListener('click',()=>cur<LESSONS.length-1&&go(cur+1));
+document.getElementById('done').addEventListener('click',()=>{const n=LESSONS[cur].n;if(done[n])delete done[n];else done[n]=1;save();render()});
+window.addEventListener('hashchange',()=>{cur=hashIdx();render()});
+cur=hashIdx();render();
+}
+</script>
+</body>
+</html>
