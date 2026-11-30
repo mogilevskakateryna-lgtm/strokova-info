@@ -73,7 +73,8 @@ background:transparent;border:0;border-radius:10px;padding:10px;color:var(--ink)
 .mlist .n{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:6px}
 .mlist a{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);font-weight:600}
 .mlist li.past{opacity:.55}
-.mnote{color:var(--muted);font-size:13px;margin:14px 0 0}
+.indiv{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.indiv h3{font-size:19px;margin:0 0 6px}.indiv p{margin:0}
+.mnote{color:var(--muted);font-size:13px;margin:12px 0 0}
 .mods{margin-top:56px}
 .mods>h2{font-size:clamp(22px,2.6vw,30px)}
 .mods>p{color:var(--muted);margin:8px 0 22px}
@@ -132,11 +133,12 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 
   <section class="meet" id="zustrichi">
     <div class="meet-head">
-      <div><h2>Онлайн-зустрічі</h2><p>Кожна зустріч — о 19:00 за київським часом. Зустрічі проходитимуть у Telegram-каналі.</p></div>
+      <div><h2>Групові онлайн-зустрічі</h2><p>Кожна зустріч — о 19:00 за київським часом. Зустрічі проходитимуть у Telegram-каналі.</p></div>
       <a class="btn cal" href="zustrichi.ics" download="moye-zdorove-tilo-zustrichi.ics">Додати всі зустрічі в календар</a>
     </div>
     <ol class="mlist" id="mlist"></ol>
     <p class="mnote">Кнопка завантажує файл календаря: на телефоні й комп’ютері він відкриється в Apple, Outlook чи іншому календарі. Для Google Календаря — посилання біля кожної дати.</p>
+    <div class="indiv"><h3>Індивідуальні зустрічі</h3><p>Про індивідуальні зустрічі з призначеннями домовляємось у ваших індивідуальних чатах.</p></div>
   </section>
 
   <section class="mods">
@@ -214,7 +216,7 @@ document.getElementById('mlist').innerHTML=MEET.map((ds,i)=>{
   const [y,m,d]=ds.split('-').map(Number);
   const start=Date.UTC(y,m-1,d,17,0), end=Date.UTC(y,m-1,d,18,0); // 19:00–20:00 за Києвом (UTC+2 взимку)
   const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Онлайн-зустріч '+(i+1)+' · Моє здорове тіло')+'&dates='+f(start)+'/'+f(end)+'&ctz=Europe/Kyiv&details='+encodeURIComponent('Зустріч проходитиме в Telegram-каналі.');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Групова онлайн-зустріч '+(i+1)+' · Моє здорове тіло')+'&dates='+f(start)+'/'+f(end)+'&ctz=Europe/Kyiv&details='+encodeURIComponent('Зустріч проходитиме в Telegram-каналі.');
   const wd=UA_W[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
   return '<li class="'+(end<now?'past':'')+'"><div class="n">Зустріч '+(i+1)+'</div><div class="d">'+d+' '+UA_M[m-1]+'</div><div class="w">'+wd+', '+y+'</div><div class="t">19:00 за Києвом</div><a href="'+g+'" target="_blank" rel="noopener">+ Google Календар</a></li>';
 }).join('');}
