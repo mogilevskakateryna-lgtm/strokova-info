@@ -80,6 +80,9 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 .lock span{font-size:14px;color:var(--muted)}
 .card.open{border:2px solid var(--deep)}
 .card.open .inner{filter:none;pointer-events:auto}
+.tc{margin-top:22px;max-width:68ch}.tc h2{font-size:17px;margin-bottom:8px}.tc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tc button{display:flex;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:6px 8px;color:var(--ink);min-height:36px;align-items:baseline}
+.tc button:hover{background:var(--soft)}.tc b{color:var(--acc);font-variant-numeric:tabular-nums;font-weight:600;flex:none;width:3.2em}
 .foot{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -98,6 +101,7 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
         <div><span class="num" id="lnum"></span><h1 id="ltitle"></h1></div>
       </div>
       <p class="about" id="labout"></p>
+      <div class="tc" id="tcbox" hidden><h2>Таймкоди</h2><ol id="tc"></ol></div>
       <div class="nav">
         <button class="btn ghost" id="prev" type="button">← Попередній урок</button>
         <button class="btn ghost" id="next" type="button">Наступний урок →</button>
@@ -127,10 +131,10 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 {
 /* ВІДЕО: вставте ID ролика з YouTube у поле yt (частина посилання після v= або після youtu.be/) */
 const LESSONS=[
- {n:'1.1',t:'Мислення та психологія здорових змін',d:'Мотивація, формування звичок, мислення «все або нічого», перевірка рекомендацій і маркетингових обіцянок.',yt:'YbvHfv6Qq1c'},
- {n:'1.2',t:'Правила та межі відповідальності',d:'Роль нутриціолога й лікаря, самодіагностика, безпека, тривожні симптоми та правила програми.',yt:'PyuQdTyVj4E'},
- {n:'1.3',t:'Симптом — не діагноз',d:'Скарги за системами, різні причини схожих симптомів, логіка наступних кроків.',yt:'VM3qIIXWsOk'},
- {n:'1.4',t:'Рух як основа здоров’я: із чого почати',d:'Кроки, силові та кардіо, поступове збільшення навантаження, рух із низького старту.',yt:'5w1a2sFBTAE'}
+ {n:'1.1',t:'Мислення та психологія здорових змін',d:'Мотивація, формування звичок, мислення «все або нічого», перевірка рекомендацій і маркетингових обіцянок.',yt:'YbvHfv6Qq1c',tc:[["00:00", "Здоров’я починається з мислення"], ["02:45", "Чому знаємо, але не робимо"], ["05:02", "Приклад: «з понеділка — все й одразу»"], ["06:24", "Мотивація і система"], ["07:29", "Як формувати стійкі звички"], ["10:48", "Пастка «все або нічого»"], ["11:54", "Чому не працюють жорсткі обмеження"], ["14:27", "Здорова дисципліна замість жорсткого контролю"], ["15:52", "Швидкі рішення і маркетингові маніпуляції"], ["18:36", "Чужий досвід — не доказ ефективності"], ["20:15", "5 питань до будь-якої рекомендації"], ["21:29", "Однакові симптоми — різні причини"], ["22:49", "Універсальні принципи та індивідуальні рішення"], ["24:56", "Порівнюйте себе з власною точкою старту"], ["26:03", "Коли чекати результату"], ["27:07", "Практичне завдання і посібник «Я повертаюся»"], ["28:27", "Головні висновки"]]},
+ {n:'1.2',t:'Правила та межі відповідальності',d:'Роль нутриціолога й лікаря, самодіагностика, безпека, тривожні симптоми та правила програми.',yt:'PyuQdTyVj4E',tc:[["00:00", "Хто відповідає за наше здоров’я"], ["01:25", "Нутриціолог, дієтолог і лікар: у чому різниця"], ["03:32", "Що робити самостійно, з нутриціологом і з лікарем"], ["04:58", "Приклад: гіпотиреоз і левотироксин"], ["05:40", "Чому не можна самостійно скасовувати призначення лікаря"], ["08:52", "Чим небезпечна самодіагностика"], ["11:28", "Добавки: «натуральне» не означає безпечне"], ["13:03", "Взаємодії добавок і ліків"], ["13:57", "Коли чекати не можна: телефонуйте 112"], ["15:04", "Симптоми, що потребують обстеження"], ["16:43", "Що ми робимо на програмі, а чого — ні"], ["17:40", "Як користуватися чатом"], ["19:01", "Що залежить від вас"], ["20:05", "Що робити, якщо з’явився симптом"], ["21:13", "Головні висновки"]]},
+ {n:'1.3',t:'Симптом — не діагноз',d:'Скарги за системами, різні причини схожих симптомів, логіка наступних кроків.',yt:'VM3qIIXWsOk',tc:[["00:00", "Вступ"], ["00:38", "Симптом — це сигнал тіла"], ["02:34", "Один симптом — багато причин: приклад із втомою"], ["06:59", "Організм — це система: як пов’язані органи"], ["09:49", "Неспецифічні симптоми і 5 питань до симптому"], ["11:18", "Випадіння волосся, здуття, ранні пробудження: часті помилки"], ["14:37", "Симптоми і менструальний цикл"], ["16:24", "Що не варто вважати нормою"], ["17:13", "Чому не треба здавати всі аналізи одразу"], ["19:07", "Звички чи лікар: як вирішити"], ["20:52", "Алгоритм дій, якщо турбує симптом"], ["22:13", "Головні висновки і практичне завдання"]]},
+ {n:'1.4',t:'Рух як основа здоров’я: із чого почати',d:'Кроки, силові та кардіо, поступове збільшення навантаження, рух із низького старту.',yt:'5w1a2sFBTAE',tc:[["00:00", "Рух як основа здоров’я"], ["00:24", "Рух — не лише про схуднення"], ["02:17", "Тренування і повсякденна активність"], ["03:14", "Складові руху: побут, кардіо, силові, рухливість"], ["05:00", "10 000 чи 7 000 кроків на день"], ["07:04", "Що відбувається з організмом, коли ми рухаємося"], ["09:26", "Кардіо та силові: навіщо обидва"], ["10:53", "Скільки рухатися: рекомендації ВООЗ"], ["13:18", "Довге сидіння — окрема проблема"], ["16:07", "Як почати, якщо зараз мало руху"], ["16:51", "Як зрозуміти, що навантаження підходить"], ["18:25", "Найкраща активність — та, яку ви підтримаєте"], ["20:15", "Хвороба, вагітність, відновлення: адаптуйте навантаження"], ["21:00", "Практика: перший тиждень руху"], ["22:06", "Головні висновки"]]}
 ];
 const MATS=[
  {t:'Моє здоров’я: від симптомів до обстежень',k:'посібник'},
@@ -157,10 +161,10 @@ const hashIdx=()=>{const m=location.hash.match(/^#urok-1-(\d)$/);return m?Math.m
 const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const playSvg='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#e9e3d6" stroke-width="2.5"/><path d="M26 20l18 12-18 12z" fill="#e9e3d6"/></svg>';
 
-function renderPlayer(){
+function renderPlayer(start,auto){
   const L=LESSONS[cur],p=document.getElementById('player');
   if(/^[\w-]{11}$/.test(L.yt)){
-    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+L.yt+'?rel=0&modestbranding=1" title="'+esc(L.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+L.yt+'?rel=0&modestbranding=1'+(start?'&start='+start:'')+(auto?'&autoplay=1':'')+'" title="'+esc(L.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   }else{
     p.innerHTML='<div class="ph"><div>'+playSvg+'<p>Відео уроку з’явиться тут найближчим часом</p></div></div>';
   }
@@ -168,6 +172,8 @@ function renderPlayer(){
 function render(){
   const L=LESSONS[cur];
   renderPlayer();
+  const tb=document.getElementById('tcbox');
+  if(L.tc&&L.tc.length){tb.hidden=false;document.getElementById('tc').innerHTML=L.tc.map(x=>'<li><button type="button" data-t="'+esc(x[0])+'"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></button></li>').join('')}else{tb.hidden=true}
   document.getElementById('lnum').textContent='Урок '+L.n;
   document.getElementById('ltitle').textContent=L.t;
   document.getElementById('labout').textContent=L.d;
@@ -190,6 +196,7 @@ document.getElementById('grid').innerHTML=MODS.map(M=>{
 }).join('');
 
 document.getElementById('ls').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
+document.getElementById('tc').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const [m,ss]=b.dataset.t.split(':').map(Number);renderPlayer(m*60+ss,true);document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('prev').addEventListener('click',()=>cur>0&&go(cur-1));
 document.getElementById('next').addEventListener('click',()=>cur<LESSONS.length-1&&go(cur+1));
 window.addEventListener('hashchange',()=>{cur=hashIdx();render()});
