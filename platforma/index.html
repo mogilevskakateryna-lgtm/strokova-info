@@ -96,6 +96,12 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 .tc{margin-top:22px;max-width:68ch}.tc h2{font-size:17px;margin-bottom:8px}.tc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .tc button{display:flex;gap:14px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:6px 8px;color:var(--ink);min-height:36px;align-items:baseline}
 .tc button:hover{background:var(--soft)}.tc b{color:var(--acc);font-variant-numeric:tabular-nums;font-weight:600;flex:none;width:3.2em}
+.mtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.mtabs:empty{display:none}
+.mtabs button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:20px;padding:6px 14px;min-height:36px;font-weight:600;font-size:14px}
+.mtabs button.on{background:var(--deep);border-color:var(--deep);color:#f4efe6}
+.ls .lsh{font-size:13px;font-weight:600;color:var(--muted);padding:10px 10px 2px}
+button.card{text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0;width:100%}
+button.card:hover{box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
 .foot{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -106,7 +112,7 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 </div></header>
 
 <main>
-  <div class="crumb" id="crumb">Модуль 1 · Тиждень 1 · Точка А</div>
+  <div class="crumb" id="crumb"></div>
   <section class="stage">
     <div>
       <div class="player" id="player"></div>
@@ -121,8 +127,9 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
       </div>
     </div>
     <aside class="side">
-      <h2>Модуль 1. Точка А</h2>
-      <div class="wk">Тиждень 1 · 4 уроки</div>
+      <div class="mtabs" id="mtabs"></div>
+      <h2 id="mtitle"></h2>
+      <div class="wk" id="mwk"></div>
       <ul class="ls" id="ls"></ul>
       <div class="mats">
         <h3>Матеріали модуля</h3>
@@ -153,22 +160,44 @@ background:light-dark(rgba(244,239,230,.45),rgba(20,26,20,.5))}
 <script>
 {
 /* ВІДЕО: вставте ID ролика з YouTube у поле yt (частина посилання після v= або після youtu.be/) */
-const LESSONS=[
+const L1=[
  {n:'1.1',t:'Мислення та психологія здорових змін',d:'Мотивація, формування звичок, мислення «все або нічого», перевірка рекомендацій і маркетингових обіцянок.',yt:'YbvHfv6Qq1c',tc:[["00:00", "Здоров’я починається з мислення"], ["02:45", "Чому знаємо, але не робимо"], ["05:02", "Приклад: «з понеділка — все й одразу»"], ["06:24", "Мотивація і система"], ["07:29", "Як формувати стійкі звички"], ["10:48", "Пастка «все або нічого»"], ["11:54", "Чому не працюють жорсткі обмеження"], ["14:27", "Здорова дисципліна замість жорсткого контролю"], ["15:52", "Швидкі рішення і маркетингові маніпуляції"], ["18:36", "Чужий досвід — не доказ ефективності"], ["20:15", "5 питань до будь-якої рекомендації"], ["21:29", "Однакові симптоми — різні причини"], ["22:49", "Універсальні принципи та індивідуальні рішення"], ["24:56", "Порівнюйте себе з власною точкою старту"], ["26:03", "Коли чекати результату"], ["27:07", "Практичне завдання і посібник «Я повертаюся»"], ["28:27", "Головні висновки"]]},
  {n:'1.2',t:'Правила та межі відповідальності',d:'Роль нутриціолога й лікаря, самодіагностика, безпека, тривожні симптоми та правила програми.',yt:'PyuQdTyVj4E',tc:[["00:00", "Хто відповідає за наше здоров’я"], ["01:25", "Нутриціолог, дієтолог і лікар: у чому різниця"], ["03:32", "Що робити самостійно, з нутриціологом і з лікарем"], ["04:58", "Приклад: гіпотиреоз і левотироксин"], ["05:40", "Чому не можна самостійно скасовувати призначення лікаря"], ["08:52", "Чим небезпечна самодіагностика"], ["11:28", "Добавки: «натуральне» не означає безпечне"], ["13:03", "Взаємодії добавок і ліків"], ["13:57", "Коли чекати не можна: телефонуйте 112"], ["15:04", "Симптоми, що потребують обстеження"], ["16:43", "Що ми робимо на програмі, а чого — ні"], ["17:40", "Як користуватися чатом"], ["19:01", "Що залежить від вас"], ["20:05", "Що робити, якщо з’явився симптом"], ["21:13", "Головні висновки"]]},
  {n:'1.3',t:'Симптом — не діагноз',d:'Скарги за системами, різні причини схожих симптомів, логіка наступних кроків.',yt:'VM3qIIXWsOk',tc:[["00:00", "Вступ"], ["00:38", "Симптом — це сигнал тіла"], ["02:34", "Один симптом — багато причин: приклад із втомою"], ["06:59", "Організм — це система: як пов’язані органи"], ["09:49", "Неспецифічні симптоми і 5 питань до симптому"], ["11:18", "Випадіння волосся, здуття, ранні пробудження: часті помилки"], ["14:37", "Симптоми і менструальний цикл"], ["16:24", "Що не варто вважати нормою"], ["17:13", "Чому не треба здавати всі аналізи одразу"], ["19:07", "Звички чи лікар: як вирішити"], ["20:52", "Алгоритм дій, якщо турбує симптом"], ["22:13", "Головні висновки і практичне завдання"]]},
  {n:'1.4',t:'Рух як основа здоров’я: із чого почати',d:'Кроки, силові та кардіо, поступове збільшення навантаження, рух із низького старту.',yt:'5w1a2sFBTAE',tc:[["00:00", "Рух як основа здоров’я"], ["00:24", "Рух — не лише про схуднення"], ["02:17", "Тренування і повсякденна активність"], ["03:14", "Складові руху: побут, кардіо, силові, рухливість"], ["05:00", "10 000 чи 7 000 кроків на день"], ["07:04", "Що відбувається з організмом, коли ми рухаємося"], ["09:26", "Кардіо та силові: навіщо обидва"], ["10:53", "Скільки рухатися: рекомендації ВООЗ"], ["13:18", "Довге сидіння — окрема проблема"], ["16:07", "Як почати, якщо зараз мало руху"], ["16:51", "Як зрозуміти, що навантаження підходить"], ["18:25", "Найкраща активність — та, яку ви підтримаєте"], ["20:15", "Хвороба, вагітність, відновлення: адаптуйте навантаження"], ["21:00", "Практика: перший тиждень руху"], ["22:06", "Головні висновки"]]}
 ];
-const MATS=[
+const MATS1=[
  {t:'Моє здоров’я: від симптомів до обстежень',k:'посібник, PDF',href:'materialy/vid-symptomiv-do-obstezhen.pdf'},
  {t:'Я повертаюся до себе',k:'посібник, PDF',href:'materialy/ya-povertayusya-do-sebe.pdf'},
  {t:'Коли потрібно звернутися по допомогу',k:'пам’ятка, PDF',href:'materialy/koly-zvernutysia-po-dopomohu.pdf'},
  {t:'Моя точка А',k:'робочий бланк',note:'бланк надіслано у ваш індивідуальний чат'},
  {t:'План повернення на 3 дні',k:'робочі сторінки з посібника «Я повертаюся до себе»',href:'materialy/ya-povertayusya-do-sebe.pdf'}
 ];
+const L2=[
+ {n:'2.1',t:'Білок як несуча конструкція',d:'Функції білка, амінокислоти, джерела, орієнтири кількості й розподіл протягом дня.',yt:''},
+ {n:'2.2',t:'Вуглеводи без демонізації',d:'Прості вуглеводи, крохмаль, клітковина, ГІ/ГН, цукор і підсолоджувачі.',yt:''},
+ {n:'2.3',t:'Жири, олії, омега-3 та омега-6',d:'Типи жирів, роль у здоров’ї, джерела, нагрівання олій та етикетки.',yt:''},
+ {n:'2.4',t:'Як зібрати збалансовану тарілку',d:'Принцип тарілки, поєднання продуктів, правило «додаємо спочатку», переносимість їжі.',yt:''},
+ {n:'2.5',t:'Сон, відновлення та щоденна енергія',d:'Світло, режим, кофеїн, мелатонін, сон і сигнали, коли потрібен лікар.',yt:''},
+ {n:'Сніданок',x:1,t:'Приклад: сніданок',d:'',yt:''},
+ {n:'Обід',x:1,t:'Приклад: обід',d:'',yt:''},
+ {n:'Вечеря',x:1,t:'Приклад: вечеря',d:'Приклад збалансованої вечері.',yt:''},
+ {n:'Перекуси',x:1,t:'Приклад: перекуси',d:'',yt:''}
+];
+const MATS2=[
+ {t:'Мій збалансований раціон',k:'посібник, PDF',href:'materialy/mii-zbalansovanyi-ratsion.pdf'},
+ {t:'Додаток до посібника: джерела білків, жирів і вуглеводів',k:'PDF',href:'materialy/dodatok-dzherela-bzhv.pdf'},
+ {t:'Мій здоровий сон',k:'посібник, PDF',href:'materialy/mii-zdorovyi-son.pdf'},
+ {t:'Карта сну й енергії на 7 днів',k:'робочий бланк'},
+ {t:'14 днів збалансованої тарілки',k:'робочий бланк'}
+];
+const OPEN=[
+ {k:1,title:'Модуль 1. Точка А',crumb:'Модуль 1 · Тиждень 1 · Точка А',L:L1,M:MATS1},
+ {k:2,title:'Модуль 2. Харчування та звички',crumb:'Модуль 2 · Тиждень 2 · Харчування та звички',L:L2,M:MATS2}
+].filter(o=>o.k===1||window.__M2__);
 const MODS=[
- {m:'Модуль 1',w:'Тиждень 1',t:'Точка А',l:LESSONS.map(x=>x.t),open:true},
- {m:'Модуль 2',w:'Тиждень 2',t:'Харчування та звички',l:['Білок як несуча конструкція','Вуглеводи без демонізації','Жири, олії, омега-3 та омега-6','Як зібрати збалансовану тарілку','Сон, відновлення та щоденна енергія']},
+ {m:'Модуль 1',w:'Тиждень 1',t:'Точка А',l:L1.map(x=>x.t),k:1},
+ {k:2,m:'Модуль 2',w:'Тиждень 2',t:'Харчування та звички',l:['Білок як несуча конструкція','Вуглеводи без демонізації','Жири, олії, омега-3 та омега-6','Як зібрати збалансовану тарілку','Сон, відновлення та щоденна енергія']},
  {m:'Модуль 3',w:'Тиждень 3',t:'Травлення',l:['Як працює травлення: шлях їжі','Шлунок: кислотність, печія, гастрит і H. pylori']},
  {m:'Модуль 4',w:'Тиждень 4',t:'Печінка, жовчний, підшлункова',l:['Жовчний міхур і травлення жирів','Печінка: обмін речовин, аналізи та знешкодження','Підшлункова залоза та травні ферменти']},
  {m:'Модуль 5',w:'Тиждень 5',t:'Кишківник і мікробіом',l:['Мікробіом і клітковина','Кишківник і мозок: двосторонній зв’язок','Здуття, гази та закрепи: причини і дії']},
@@ -179,8 +208,8 @@ const MODS=[
  {m:'Завершення',w:'Точка Б',o:'Відкриється в кінці програми',t:'Точка Б',l:['Мій результат і наступні кроки']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cur=0;
-const hashIdx=()=>{const m=location.hash.match(/^#urok-1-(\d)$/);return m?Math.min(LESSONS.length-1,Math.max(0,+m[1]-1)):0};
+let cm=OPEN.length-1,cur=0,LESSONS=OPEN[cm].L;
+const fromHash=()=>{const m=location.hash.match(/^#urok-(\d)-(\d+)$/);if(m){const i=OPEN.findIndex(o=>o.k===+m[1]);if(i>=0){cm=i;LESSONS=OPEN[i].L;cur=Math.min(LESSONS.length-1,Math.max(0,+m[2]-1));return}}cm=OPEN.length-1;LESSONS=OPEN[cm].L;cur=0};
 const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
 const playSvg='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#e9e3d6" stroke-width="2.5"/><path d="M26 20l18 12-18 12z" fill="#e9e3d6"/></svg>';
 
@@ -193,20 +222,26 @@ function renderPlayer(start,auto){
   }
 }
 function render(){
-  const L=LESSONS[cur];
+  const O=OPEN[cm],L=LESSONS[cur];
+  document.getElementById('crumb').textContent=O.crumb;
+  document.getElementById('mtitle').textContent=O.title;
+  const nl=LESSONS.filter(x=>!x.x).length,nx=LESSONS.length-nl;
+  document.getElementById('mwk').textContent=O.crumb.split(' · ')[1]+' · '+nl+(nl%10>=2&&nl%10<=4&&(nl<12||nl>14)?' уроки':' уроків')+(nx?' + '+nx+' приклади':'');
+  document.getElementById('mtabs').innerHTML=OPEN.length>1?OPEN.map((o,i)=>'<button type="button" data-m="'+i+'" class="'+(i===cm?'on':'')+'">Модуль '+o.k+'</button>').join(''):'';
+  renderMats();
   renderPlayer();
   const tb=document.getElementById('tcbox');
   if(L.tc&&L.tc.length){tb.hidden=false;document.getElementById('tc').innerHTML=L.tc.map(x=>'<li><button type="button" data-t="'+esc(x[0])+'"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></button></li>').join('')}else{tb.hidden=true}
-  document.getElementById('lnum').textContent='Урок '+L.n;
+  document.getElementById('lnum').textContent=L.x?'Приклад прийому їжі':'Урок '+L.n;
   document.getElementById('ltitle').textContent=L.t;
   document.getElementById('labout').textContent=L.d;
   document.getElementById('prev').disabled=cur===0;
   document.getElementById('next').disabled=cur===LESSONS.length-1;
   document.getElementById('ls').innerHTML=LESSONS.map((x,i)=>
-    '<li><button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"'+(i===cur?' aria-current="true"':'')+'>'+
-    '<span class="dot">'+esc(x.n)+'</span><span>'+esc(x.t)+'<small>Урок '+esc(x.n)+'</small></span></button></li>').join('');
+    (x.x&&!(LESSONS[i-1]||{}).x?'<li class="lsh">Приклади прийомів їжі</li>':'')+'<li><button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'"'+(i===cur?' aria-current="true"':'')+'>'+
+    '<span class="dot">'+(x.x?'▶':esc(x.n))+'</span><span>'+esc(x.t)+'<small>'+(x.x?'Приклад':'Урок '+esc(x.n))+'</small></span></button></li>').join('');
 }
-function go(i){cur=i;try{history.replaceState(null,'','#urok-1-'+(i+1))}catch(e){location.hash='urok-1-'+(i+1)}render();window.scrollTo({top:0,behavior:'smooth'})}
+function go(i,m){if(m!=null){cm=m;LESSONS=OPEN[m].L}cur=i;const h='urok-'+OPEN[cm].k+'-'+(i+1);try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}render();window.scrollTo({top:0,behavior:'smooth'})}
 
 const MEET=['2026-12-15','2026-12-29','2027-01-12','2027-01-26','2027-02-09'];
 const UA_M=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
@@ -220,22 +255,24 @@ document.getElementById('mlist').innerHTML=MEET.map((ds,i)=>{
   const wd=UA_W[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
   return '<li class="'+(end<now?'past':'')+'"><div class="n">Зустріч '+(i+1)+'</div><div class="d">'+d+' '+UA_M[m-1]+'</div><div class="w">'+wd+', '+y+'</div><div class="t">19:00 за Києвом</div><a href="'+g+'" target="_blank" rel="noopener">+ Google Календар</a></li>';
 }).join('');}
-document.getElementById('mats').innerHTML=MATS.map(m=>m.href
+function renderMats(){document.getElementById('mats').innerHTML=OPEN[cm].M.map(m=>m.href
   ?'<li><a class="mlink" href="'+esc(m.href)+'" target="_blank" rel="noopener">'+esc(m.t)+'</a> <span>· '+esc(m.k)+'</span></li>'
-  :'<li>'+esc(m.t)+' <span>· '+esc(m.k)+', '+esc(m.note||'додамо найближчим часом')+'</span></li>').join('');
+  :'<li>'+esc(m.t)+' <span>· '+esc(m.k)+', '+esc(m.note||'додамо найближчим часом')+'</span></li>').join('');}
 document.getElementById('grid').innerHTML=MODS.map(M=>{
   const inner='<div class="inner"><div class="m">'+esc(M.m)+' · '+esc(M.w)+'</div><h3>'+esc(M.t)+'</h3><ul>'+M.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
-  if(M.open) return '<div class="card open">'+inner+'</div>';
+  const oi=OPEN.findIndex(o=>o.k===M.k); if(oi>=0) return '<button type="button" class="card open" data-m="'+oi+'">'+inner+'</button>';
   return '<div class="card" aria-label="'+esc(M.m+': '+M.t+' — ще закрито')+'">'+inner+
    '<div class="lock"><div class="ic">'+lockSvg+'</div><b>'+esc(M.m)+'</b><span>'+esc(M.o||('Відкриється: '+M.w.toLowerCase()))+'</span></div></div>';
 }).join('');
 
+document.getElementById('mtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)go(0,+b.dataset.m)});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)go(0,+b.dataset.m)});
 document.getElementById('ls').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 document.getElementById('tc').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const [m,ss]=b.dataset.t.split(':').map(Number);renderPlayer(m*60+ss,true);document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('prev').addEventListener('click',()=>cur>0&&go(cur-1));
 document.getElementById('next').addEventListener('click',()=>cur<LESSONS.length-1&&go(cur+1));
-window.addEventListener('hashchange',()=>{cur=hashIdx();render()});
-cur=hashIdx();render();
+window.addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();
 }
 </script>
 </body>
