@@ -78,7 +78,12 @@ function transformProgram(seg){
     else n.nodeValue=v;
   });
   // відносні посилання -> на основний сайт
-  f.querySelectorAll('a[href^="/"]').forEach(function(a){a.setAttribute('href',SRC+a.getAttribute('href'))});
+  f.querySelectorAll('a[href^="/"]').forEach(function(a){
+    var h=a.getAttribute('href');
+    // оферта і політика повернення живуть на strokova.info
+    if(/^\/(offerta|povernennya)(?=$|[\/#?])/.test(h)){a.setAttribute('href',h.replace(/^\/(offerta|povernennya)\/?/,'/$1/'));return;}
+    a.setAttribute('href',SRC+h);
+  });
   f.querySelectorAll('img[src^="./"],img[src^="/"]').forEach(function(im){im.setAttribute('src',SRC+'/'+im.getAttribute('src').replace(/^\.?\//,''))});
   return f;
 }
