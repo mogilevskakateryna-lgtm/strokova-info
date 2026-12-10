@@ -82,6 +82,7 @@ function transformProgram(seg){
     var h=a.getAttribute('href');
     // оферта і політика повернення живуть на strokova.info
     if(/^\/povernennya(?=$|[\/#?])/.test(h)){a.setAttribute('href','/offerta/#povernennya');return;}
+    if(/^\/polituka(?=$|[\/#?])/.test(h)){a.setAttribute('href','/polituka/');return;}
     if(/^\/offerta(?=$|[\/#?])/.test(h)){a.setAttribute('href',h.replace(/^\/offerta\/?/,'/offerta/'));return;}
     a.setAttribute('href',SRC+h);
   });
