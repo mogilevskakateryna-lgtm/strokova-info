@@ -81,7 +81,8 @@ function transformProgram(seg){
   f.querySelectorAll('a[href^="/"]').forEach(function(a){
     var h=a.getAttribute('href');
     // оферта і політика повернення живуть на strokova.info
-    if(/^\/(offerta|povernennya)(?=$|[\/#?])/.test(h)){a.setAttribute('href',h.replace(/^\/(offerta|povernennya)\/?/,'/$1/'));return;}
+    if(/^\/povernennya(?=$|[\/#?])/.test(h)){a.setAttribute('href','/offerta/#povernennya');return;}
+    if(/^\/offerta(?=$|[\/#?])/.test(h)){a.setAttribute('href',h.replace(/^\/offerta\/?/,'/offerta/'));return;}
     a.setAttribute('href',SRC+h);
   });
   f.querySelectorAll('img[src^="./"],img[src^="/"]').forEach(function(im){im.setAttribute('src',SRC+'/'+im.getAttribute('src').replace(/^\.?\//,''))});
