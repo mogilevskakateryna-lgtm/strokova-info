@@ -23,9 +23,9 @@ const css = `
 @media(max-width:560px){.pm{right:0;bottom:0;width:100vw;height:100dvh;border:0;border-radius:0}}`;
 document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
 document.body.insertAdjacentHTML('beforeend', `
-<button class="pm-open" type="button">Запитати про курс</button>
+<button class="pm-open" type="button">Запитати помічника «Промінчика»</button>
 <section class="pm" role="dialog" aria-labelledby="pm-t" hidden>
-  <div class="pm-h"><h2 id="pm-t">Помічник курсу</h2><button type="button" class="pm-x" aria-label="Закрити чат">×</button></div>
+  <div class="pm-h"><h2 id="pm-t">Помічник «Промінчик»</h2><button type="button" class="pm-x" aria-label="Закрити чат">×</button></div>
   <div class="pm-b" aria-live="polite"></div>
   <form class="pm-f pm-code"><input type="text" autocomplete="off" autocapitalize="none" aria-label="Код доступу" placeholder="Код доступу" required><button>Увійти</button></form>
   <form class="pm-f pm-ask" hidden><textarea rows="1" maxlength="1500" aria-label="Ваше запитання" placeholder="Ваше запитання" required></textarea><button>Надіслати</button></form>
@@ -50,8 +50,8 @@ const add = (cls, html) => { const d = document.createElement('div'); d.classNam
 function start() {
   log.textContent = '';
   fc.hidden = !!code; fa.hidden = !code;
-  if (!code) { add('', '<p>Вітаю! Тут можна запитати про будь-що з уроків і посібників курсу.</p><p>Введіть код доступу з вашого чату в Telegram. Це потрібно один раз.</p>'); return }
-  add('', '<p>Вітаю! Запитайте про будь-що з уроків і посібників. Наприклад:</p>');
+  if (!code) { add('', '<p>Вітаю! Я Промінчик. Тут можна запитати про будь-що з уроків і посібників курсу.</p><p>Введіть код доступу з вашого чату в Telegram. Це потрібно один раз.</p>'); return }
+  add('', '<p>Вітаю! Я Промінчик. Запитайте про будь-що з уроків і посібників. Наприклад:</p>');
   const ex = add('pm-ex', '');
   for (const q of ['Скільки білка потрібно на день?', 'Чому мене здуває після бобових?', 'Що робити при печії?']) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => ask(q); ex.append(b);
