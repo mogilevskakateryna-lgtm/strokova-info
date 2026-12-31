@@ -29,7 +29,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="pm-b" aria-live="polite"></div>
   <form class="pm-f pm-code"><input type="text" autocomplete="off" autocapitalize="none" aria-label="Код доступу" placeholder="Код доступу" required><button>Увійти</button></form>
   <form class="pm-f pm-ask" hidden><textarea rows="1" maxlength="1500" aria-label="Ваше запитання" placeholder="Ваше запитання" required></textarea><button>Надіслати</button></form>
-  <p class="pm-n">Відповідає штучний інтелект за матеріалами модулів 1–5, він може помилятися. Не надсилайте сюди ім’я та аналізи. Особисті питання пишіть у ваш чат у Telegram.</p>
+  <p class="pm-n">Відповідає штучний інтелект за матеріалами модулів 1–5, він може помилятися. Не надсилайте сюди ім’я та аналізи. Особисті питання пишіть у ваш чат у Telegram. Запитання зберігаються, щоб покращувати курс.</p>
 </section>`);
 const $ = s => document.querySelector(s), box = $('.pm'), open = $('.pm-open'), log = $('.pm-b'), fc = $('.pm-code'), fa = $('.pm-ask'), ta = fa.querySelector('textarea'), inp = fc.querySelector('input');
 const ERR = { limit: 'На сьогодні ліміт запитань вичерпано. Спробуйте завтра або напишіть у ваш чат у Telegram.', long: 'Запитання задовге. Скоротіть його, будь ласка.', refusal: 'На це запитання помічник не може відповісти. Напишіть, будь ласка, у ваш чат у Telegram.', cut: 'Відповідь обірвалася. Спробуйте поставити запитання вужче.', setup: 'Помічник ще налаштовується.' };
@@ -76,7 +76,7 @@ async function ask(q) {
   const d = add('pm-w', '<p>Шукаю в матеріалах курсу…</p>');
   let text = '', fail = '', done = false;
   try {
-    const r = await post({ question: q, history });
+    const r = await post({ question: q, history, zapys: true });
     if (r.status === 401) { code = ''; busy = false; btn.disabled = false; lock(); return }
     if (!r.ok) fail = (await r.json().catch(() => ({}))).error || (r.status === 429 ? 'fast' : 'server');
     else {
